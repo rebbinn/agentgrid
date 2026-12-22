@@ -1,3 +1,5 @@
+import type { QuickAgentId } from '@shared/agents'
+
 export const PANE_SHORTCUT_COUNT = 9
 
 const FOCUS_PANE_IDS = [
@@ -16,6 +18,8 @@ export const SHORTCUT_IDS = [
   'palette',
   'newTerminal',
   'newClaude',
+  'newCodex',
+  'newAntigravity',
   'closePane',
   'toggleFocus',
   'toggleSidebar',
@@ -39,6 +43,8 @@ const BINDINGS: Record<ShortcutId, Binding> = {
   palette: { shift: false, code: 'KeyK', label: 'Ctrl+K' },
   newTerminal: { shift: true, code: 'KeyT', label: 'Ctrl+Shift+T' },
   newClaude: { shift: true, code: 'KeyL', label: 'Ctrl+Shift+L' },
+  newCodex: { shift: true, code: 'KeyX', label: 'Ctrl+Shift+X' },
+  newAntigravity: { shift: true, code: 'KeyA', label: 'Ctrl+Shift+A' },
   closePane: { shift: true, code: 'KeyW', label: 'Ctrl+Shift+W' },
   toggleFocus: { shift: true, code: 'KeyM', label: 'Ctrl+Shift+M' },
   toggleSidebar: { shift: true, code: 'KeyB', label: 'Ctrl+Shift+B' },
@@ -56,6 +62,12 @@ const BINDINGS: Record<ShortcutId, Binding> = {
   focusPane7: { shift: false, code: 'Digit7', label: 'Ctrl+7' },
   focusPane8: { shift: false, code: 'Digit8', label: 'Ctrl+8' },
   focusPane9: { shift: false, code: 'Digit9', label: 'Ctrl+9' }
+}
+
+export const AGENT_SHORTCUTS: Record<QuickAgentId, ShortcutId> = {
+  claude: 'newClaude',
+  codex: 'newCodex',
+  antigravity: 'newAntigravity'
 }
 
 export interface KeyEventLike {

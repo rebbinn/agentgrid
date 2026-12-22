@@ -1,7 +1,7 @@
 import type { JumpListCategory, JumpListItem } from 'electron'
 import { describe, expect, it, vi } from 'vitest'
 import { buildJumpList, JUMP_LIST_SESSION_LIMIT } from '../../src/main/jump-list'
-import { parseLaunchArgs, resumeArgument } from '../../src/main/launch-args'
+import { newAgentArgument, parseLaunchArgs, resumeArgument } from '../../src/main/launch-args'
 import { LaunchRouter } from '../../src/main/launch-router'
 import type { ClaudeSession, LaunchRequest } from '../../src/shared/ipc'
 
@@ -17,7 +17,11 @@ const session = (id: string, title: string, cwd = 'C:\\work\\shop'): ClaudeSessi
 
 describe('parseLaunchArgs', () => {
   it('recognizes the new-Claude request', () => {
-    expect(parseLaunchArgs(['AgentGrid.exe', '--new-claude'])).toEqual({ kind: 'claude' })
+    expect(parseLaunchArgs(['AgentGrid.exe', '--new-claude'])).toEqual({ kind: 'agent', agentId: 'claude' })
+  })
+
+  it.each(['claude', 'codex', 'antigravity'] as const)('round-trips the new-%s argument', (agentId) => {
+    expect(parseLaunchArgs(['AgentGrid.exe', newAgentArgument(agentId)])).toEqual({ kind: 'agent', agentId })
   })
 
   it('recognizes a resume request and normalizes the id', () => {
@@ -37,7 +41,7 @@ describe('parseLaunchArgs', () => {
   )
 
   it('uses the first recognized request', () => {
-    expect(parseLaunchArgs(['--new-claude', resumeArgument(ID)])).toEqual({ kind: 'claude' })
+    expect(parseLaunchArgs(['--new-claude', resumeArgument(ID)])).toEqual({ kind: 'agent', agentId: 'claude' })
   })
 })
 
@@ -50,11 +54,11 @@ describe('LaunchRouter', () => {
 
   it('holds requests until the window asks for them, then hands them over once', async () => {
     const { router: target, send } = router()
-    await target.handle({ kind: 'claude' })
+    await target.handle({ kind: 'agent', agentId: 'claude' })
     await target.handle({ kind: 'resume', sessionId: ID })
     expect(send).not.toHaveBeenCalled()
     expect(target.takePending()).toEqual([
-      { kind: 'claude' },
+      { kind: 'agent', agentId: 'claude' },
       { kind: 'resume', session: session(ID, 'Fix login') }
     ])
     expect(target.takePending()).toEqual([])
@@ -63,17 +67,17 @@ describe('LaunchRouter', () => {
   it('sends requests straight away once the window is ready', async () => {
     const { router: target, send } = router()
     target.takePending()
-    await target.handle({ kind: 'claude' })
-    expect(send).toHaveBeenCalledWith({ kind: 'claude' })
+    await target.handle({ kind: 'agent', agentId: 'claude' })
+    expect(send).toHaveBeenCalledWith({ kind: 'agent', agentId: 'claude' })
   })
 
   it('goes back to holding requests when the window reloads', async () => {
     const { router: target, send } = router()
     target.takePending()
     target.rendererReloaded()
-    await target.handle({ kind: 'claude' })
+    await target.handle({ kind: 'agent', agentId: 'claude' })
     expect(send).not.toHaveBeenCalled()
-    expect(target.takePending()).toEqual([{ kind: 'claude' }])
+    expect(target.takePending()).toEqual([{ kind: 'agent', agentId: 'claude' }])
   })
 
   it('only resumes chats that really exist on this computer', async () => {
@@ -98,7 +102,7 @@ describe('LaunchRouter', () => {
 
   it('does not even read the history for a plain new-Claude request', async () => {
     const { router: target, listSessions } = router()
-    await target.handle({ kind: 'claude' })
+    await target.handle({ kind: 'agent', agentId: 'claude' })
     expect(listSessions).not.toHaveBeenCalled()
   })
 })
@@ -117,6 +121,15 @@ describe('buildJumpList', () => {
       args: '--new-claude',
       iconPath: EXE
     })
+  })
+
+  it('offers Codex and Antigravity next to Claude', () => {
+    const [tasks] = buildJumpList([], EXE)
+    expect(itemsOf(tasks).map((item) => [item.title, item.args])).toEqual([
+      ['Yeni Claude', '--new-claude'],
+      ['Yeni Codex', '--new-codex'],
+      ['Yeni Antigravity', '--new-antigravity']
+    ])
   })
 
   it('has no recent-chats section when there are no chats', () => {

@@ -1,12 +1,11 @@
 import type { JumpListCategory } from 'electron'
+import { findAgent, QUICK_AGENT_IDS } from '@shared/agents'
 import type { ClaudeSession } from '@shared/ipc'
-import { NEW_CLAUDE_FLAG, resumeArgument } from './launch-args'
+import { newAgentArgument, resumeArgument } from './launch-args'
 
 export const JUMP_LIST_SESSION_LIMIT = 8
 const TITLE_LIMIT = 60
 
-const NEW_CLAUDE_TITLE = 'Yeni Claude'
-const NEW_CLAUDE_DESCRIPTION = 'Yeni CMD-də Claude işə sal'
 const RECENT_CATEGORY = 'Son Claude söhbətləri'
 
 function folderName(path: string): string {
@@ -23,17 +22,18 @@ export function buildJumpList(sessions: readonly ClaudeSession[], executable: st
   const categories: JumpListCategory[] = [
     {
       type: 'tasks',
-      items: [
-        {
-          type: 'task',
-          title: NEW_CLAUDE_TITLE,
-          description: NEW_CLAUDE_DESCRIPTION,
+      items: QUICK_AGENT_IDS.map((agentId) => {
+        const { label } = findAgent(agentId)
+        return {
+          type: 'task' as const,
+          title: `Yeni ${label}`,
+          description: `Yeni CMD-də ${label} işə sal`,
           program: executable,
-          args: NEW_CLAUDE_FLAG,
+          args: newAgentArgument(agentId),
           iconPath: executable,
           iconIndex: 0
         }
-      ]
+      })
     }
   ]
 

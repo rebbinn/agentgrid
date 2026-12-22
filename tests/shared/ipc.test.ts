@@ -108,7 +108,7 @@ describe('terminal request validation', () => {
       cwd: 'C:\\work',
       modifiedAt: 1790000000000
     }
-    expect(LaunchRequestSchema.safeParse({ kind: 'claude' }).success).toBe(true)
+    expect(LaunchRequestSchema.safeParse({ kind: 'agent', agentId: 'antigravity' }).success).toBe(true)
     expect(LaunchRequestSchema.safeParse({ kind: 'resume', session }).success).toBe(true)
     expect(LaunchRequestSchema.safeParse({ kind: 'session-missing' }).success).toBe(true)
     expect(LaunchRequestSchema.safeParse({ kind: 'resume' }).success).toBe(false)

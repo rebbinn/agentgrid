@@ -129,6 +129,22 @@ describe('the Claude button', () => {
   })
 })
 
+describe('the Codex and Antigravity buttons', () => {
+  it.each([
+    ['Codex', 'codex'],
+    ['Antigravity', 'antigravity']
+  ])('%s opens a new CMD pane that starts the agent', async (label, agentId) => {
+    openProject()
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: `${label} (yeni terminal)` }))
+    await waitFor(() => expect(api.terminal.create).toHaveBeenCalledTimes(1))
+    expect(api.terminal.create).toHaveBeenCalledWith(
+      expect.objectContaining({ shellId: 'cmd', cwd: 'C:\\work\\shop', agentId })
+    )
+    await waitFor(() => expect(screen.getByRole('region', { name: `Terminal: ${label}` })).toBeTruthy())
+  })
+})
+
 describe('new terminal button and shell menu', () => {
   it('opens a plain terminal in the default shell', async () => {
     openProject()

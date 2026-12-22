@@ -425,6 +425,7 @@ if (!hasLock) {
       agentStatus: () => ({
         claude: findOnPath(findAgent('claude').command, discoveryDeps) !== null,
         codex: findOnPath(findAgent('codex').command, discoveryDeps) !== null,
+        antigravity: findOnPath(findAgent('antigravity').command, discoveryDeps) !== null,
         gemini: findOnPath(findAgent('gemini').command, discoveryDeps) !== null
       }),
       takePendingLaunch: () => launchRouter.takePending(),

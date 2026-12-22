@@ -1,10 +1,10 @@
-import { KNOWN_AGENTS } from '@shared/agents'
+import { KNOWN_AGENTS, QUICK_AGENT_IDS } from '@shared/agents'
 import { endpointLabel, type HostView } from '@shared/hosts'
 import type { AgentStatus, ClaudeSession, ShellInfo } from '@shared/ipc'
 import type { Preset, Workspace } from '@shared/settings'
 import { folderName } from '../lib/path'
 import { LAYOUT_PRESETS, type LayoutPresetId } from '../lib/layout'
-import { focusPaneShortcut, type ShortcutId } from '../lib/shortcuts'
+import { AGENT_SHORTCUTS, focusPaneShortcut, type ShortcutId } from '../lib/shortcuts'
 import { launchPreset, launchTerminal, openClaudeSession, pickProjectFolder } from '../state/launch-actions'
 import { useLayoutStore } from '../state/layout-store'
 import { useTerminalStore, type Pane } from '../state/terminal-store'
@@ -13,7 +13,6 @@ import { switchWorkspace } from '../state/workspace-actions'
 import { strings } from '../strings'
 import {
   closeActivePane,
-  newClaude,
   newTerminal,
   openSettings,
   toggleFocusOnActivePane,
@@ -150,14 +149,15 @@ export function buildCommands(context: CommandContext): Command[] {
   }
 
   for (const agent of KNOWN_AGENTS) {
+    const quickId = QUICK_AGENT_IDS.find((id) => id === agent.id)
     const installed = context.agents ? context.agents[agent.id] : null
     add({
       id: `agent.${agent.id}`,
       title: strings.commands.launchAgent(agent.label, installed),
       group: group.agent,
       keywords: `${agent.command} ai agent`,
-      ...(agent.id === 'claude' ? { shortcut: 'newClaude' as const } : {}),
-      run: agent.id === 'claude' ? newClaude : () => launchTerminal({ agentId: agent.id })
+      ...(quickId ? { shortcut: AGENT_SHORTCUTS[quickId] } : {}),
+      run: () => launchTerminal({ agentId: agent.id })
     })
   }
   add({

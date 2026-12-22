@@ -52,8 +52,8 @@ export const strings = {
     chooseShell: 'Başqa shell ilə aç'
   },
   rail: {
-    claude: 'Claude (yeni terminal)',
-    claudeTip: 'Claude — yeni CMD-də işə sal',
+    agent: (label: string) => `${label} (yeni terminal)`,
+    agentTip: (label: string) => `${label} — yeni CMD-də işə sal`,
     toggleSidebar: 'Yan paneli göstər / gizlət'
   },
   workspace: {
@@ -206,6 +206,8 @@ export const strings = {
     palette: 'Əmr paleti',
     newTerminal: 'Yeni terminal',
     newClaude: 'Yeni Claude',
+    newCodex: 'Yeni Codex',
+    newAntigravity: 'Yeni Antigravity',
     closePane: 'Aktiv terminalı bağla',
     toggleFocus: 'Fokus rejimi (böyüt / bərpa et)',
     toggleSidebar: 'Yan paneli göstər / gizlət',
@@ -326,7 +328,7 @@ export const strings = {
     noProjectText:
       'Layihə seçilməyib, terminallar ev qovluğunuzda açılacaq. İstəsəniz layihə qovluğunu seçin.',
     noTerminalsTitle: 'Hələ terminal yoxdur',
-    noTerminalsText: 'Solda Claude düyməsinə basanda yeni CMD açılıb içində Claude işə düşəcək.',
+    noTerminalsText: 'Solda Claude, Codex və ya Antigravity düyməsinə basanda yeni CMD açılıb içində həmin agent işə düşəcək.',
     pickProject: 'Layihə qovluğu seç',
     startClaude: 'Claude başlat',
     plainTerminal: 'Boş terminal aç'

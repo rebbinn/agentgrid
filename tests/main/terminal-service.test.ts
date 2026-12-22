@@ -124,6 +124,12 @@ describe('TerminalService.create', () => {
     expect(pty.written).toEqual(['claude\r'])
   })
 
+  it('starts Antigravity through its agy command', async () => {
+    const { service, pty } = harness()
+    await service.create({ ...request, agentId: 'antigravity' })
+    expect(pty.written).toEqual(['agy\r'])
+  })
+
   it('resumes an old Claude chat by typing claude --resume with its id', async () => {
     const { service, pty } = harness()
     const sessionId = '3975237b-df03-44fe-b8e1-be208c6646d1'

@@ -1,9 +1,10 @@
+import { findAgent, QUICK_AGENT_IDS } from '@shared/agents'
 import { openSettings, toggleSendPanel } from '../commands/actions'
 import { useLaunch } from '../hooks/use-launch'
-import { withShortcut } from '../lib/shortcuts'
+import { AGENT_SHORTCUTS, withShortcut } from '../lib/shortcuts'
 import { useUiStore } from '../state/ui-store'
 import { strings } from '../strings'
-import { ClaudeLogo } from './ClaudeLogo'
+import { AgentLogo } from './AgentLogo'
 import { Icon } from './Icon'
 
 export function Rail() {
@@ -22,15 +23,22 @@ export function Rail() {
 
   return (
     <nav className="rail" aria-label="Agentlər">
-      <button
-        type="button"
-        className="rail-button rail-button--agent"
-        aria-label={strings.rail.claude}
-        data-tip={withShortcut(strings.rail.claudeTip, 'newClaude')}
-        onClick={() => void launch({ agentId: 'claude' })}
-      >
-        <ClaudeLogo size={20} />
-      </button>
+      {QUICK_AGENT_IDS.map((agentId) => {
+        const { label } = findAgent(agentId)
+        return (
+          <button
+            key={agentId}
+            type="button"
+            className="rail-button rail-button--agent"
+            data-agent={agentId}
+            aria-label={strings.rail.agent(label)}
+            data-tip={withShortcut(strings.rail.agentTip(label), AGENT_SHORTCUTS[agentId])}
+            onClick={() => void launch({ agentId })}
+          >
+            <AgentLogo agentId={agentId} size={20} />
+          </button>
+        )
+      })}
 
       <button
         type="button"

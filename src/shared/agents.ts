@@ -1,6 +1,9 @@
-export const AGENT_IDS = ['claude', 'codex', 'gemini'] as const
+export const AGENT_IDS = ['claude', 'codex', 'antigravity', 'gemini'] as const
+
+export const QUICK_AGENT_IDS = ['claude', 'codex', 'antigravity'] as const
 
 export type AgentId = (typeof AGENT_IDS)[number]
+export type QuickAgentId = (typeof QUICK_AGENT_IDS)[number]
 
 export interface AgentDefinition {
   id: AgentId
@@ -17,6 +20,7 @@ export const CLAUDE_AGENT: AgentDefinition = {
 export const KNOWN_AGENTS: readonly AgentDefinition[] = [
   CLAUDE_AGENT,
   { id: 'codex', label: 'Codex', command: 'codex' },
+  { id: 'antigravity', label: 'Antigravity', command: 'agy' },
   { id: 'gemini', label: 'Gemini CLI', command: 'gemini' }
 ]
 

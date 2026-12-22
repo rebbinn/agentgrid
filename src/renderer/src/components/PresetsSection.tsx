@@ -5,7 +5,7 @@ import { launchPreset, launchTerminal } from '../state/launch-actions'
 import { usePresetsStore } from '../state/presets-store'
 import { useUiStore } from '../state/ui-store'
 import { strings } from '../strings'
-import { ClaudeLogo } from './ClaudeLogo'
+import { AgentLogo } from './AgentLogo'
 import { Icon } from './Icon'
 
 export function PresetsSection() {
@@ -26,8 +26,8 @@ export function PresetsSection() {
           const installed = agents ? agents[agent.id] : null
           return (
             <li key={agent.id} className="preset-row">
-              <span className="preset-row__icon">
-                {agent.id === 'claude' ? <ClaudeLogo size={14} /> : <Icon name="terminal" size={14} />}
+              <span className="preset-row__icon" data-agent={agent.id}>
+                <AgentLogo agentId={agent.id} size={14} />
               </span>
               <span className="preset-row__text">
                 <span className="preset-row__name">{agent.label}</span>

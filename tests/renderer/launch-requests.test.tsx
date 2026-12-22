@@ -59,7 +59,7 @@ describe('requests from the taskbar icon', () => {
   it('starts a new Claude from the taskbar menu in the current project', async () => {
     render(<App />)
     await waitFor(() => expect(api.launcher.takePending).toHaveBeenCalled())
-    act(() => deliver({ kind: 'claude' }))
+    act(() => deliver({ kind: 'agent', agentId: 'claude' }))
     await waitFor(() => expect(api.terminal.create).toHaveBeenCalledTimes(1))
     expect(api.terminal.create.mock.calls[0]![0]).toMatchObject({ agentId: 'claude', cwd: 'C:\\work\\other' })
     expect(api.terminal.create.mock.calls[0]![0].resumeSessionId).toBeUndefined()

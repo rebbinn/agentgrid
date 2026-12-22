@@ -1,6 +1,6 @@
 # AgentGrid
 
-Bir pəncərədə bir neçə real terminal. Əsasən Claude Code, Codex və Gemini CLI kimi AI agentləri üçündür. Yalnız Windows.
+Bir pəncərədə bir neçə real terminal. Əsasən Claude Code, Codex, Antigravity və Gemini CLI kimi AI agentləri üçündür. Yalnız Windows.
 
 ## Yükləmə
 
@@ -12,13 +12,13 @@ Birbaşa quraşdırıcı: https://github.com/rebbinn/agentgrid/releases/latest/d
 2. Windows mavi "Windows kompüterinizi qorudu" pəncərəsi göstərə bilər, çünki quraşdırıcının rəqəmsal imzası yoxdur. **Daha ətraflı**, sonra **Yenə də işlət** basın.
 3. Desktop və Start menyusunda AgentGrid yarlığı yaranır. Taskbar-a bağlamaq üçün açıq proqramın ikonuna sağ klik edin.
 
-Claude düyməsinin işləməsi üçün Claude Code kompüterdə quraşdırılmış olmalıdır (`claude` komandası işləməlidir). Codex və Gemini də eynilə: tapılmasalar, proqram "tapılmadı" yazır.
+Claude düyməsinin işləməsi üçün Claude Code kompüterdə quraşdırılmış olmalıdır (`claude` komandası işləməlidir). Codex (`codex`), Antigravity (`agy`) və Gemini (`gemini`) də eynilə: tapılmasalar, proqram "tapılmadı" yazır.
 
 ## Nələr var
 
 - Avtomatik böyüyən terminal şəbəkəsi, düzülüş seçimi, ayırıcıları siçanla və ya klaviaturla çəkmək, fokus rejimi.
 - Shell seçimi: CMD, PowerShell, Git Bash, WSL.
-- Soldakı Claude düyməsi: hər basanda yeni terminal açılır və içində `claude` başlayır.
+- Soldakı Claude, Codex və Antigravity düymələri: hər basanda yeni terminal açılır və içində həmin agent (`claude`, `codex`, `agy`) başlayır.
 - Claude söhbətləri siyahısı (`claude --resume` kimi): söhbətə klik edəndə həmin söhbət yeni terminalda açılır.
 - İş sahələri: hər layihə üçün ayrı terminal qrupu. Başqa iş sahəsinə keçəndə köhnəsindəki terminallar dayanmır.
 - Ctrl+K əmr paleti, qısayollar, komanda şablonları.
@@ -63,6 +63,8 @@ Proqram bağlananda terminal prosesləri dayanır. Yenidən açanda terminallar 
 | Ctrl+K | Əmr paleti |
 | Ctrl+Shift+T | Yeni terminal |
 | Ctrl+Shift+L | Yeni Claude |
+| Ctrl+Shift+X | Yeni Codex |
+| Ctrl+Shift+A | Yeni Antigravity |
 | Ctrl+Shift+W | Terminalı bağla |
 | Ctrl+Shift+M | Fokus rejimi |
 | Ctrl+Shift+B | Yan panel |

@@ -13,7 +13,7 @@ export function useLaunchRequests(): void {
 
   useEffect(() => {
     const handle = (request: LaunchRequest): void => {
-      if (request.kind === 'claude') void handlers.current.launch({ agentId: 'claude' })
+      if (request.kind === 'agent') void handlers.current.launch({ agentId: request.agentId })
       else if (request.kind === 'resume') void handlers.current.openSession(request.session)
       else useUiStore.getState().pushToast('warning', strings.sessions.missing)
     }

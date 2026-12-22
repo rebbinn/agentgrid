@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { AGENT_IDS } from './agents'
+import { AGENT_IDS, QUICK_AGENT_IDS } from './agents'
 import type { HostSaveRequest, HostSaveResult, HostView, HostsTransferResult, KeyPickResult } from './hosts'
 import { CommandLineSchema, type AppState, type LoadedSettings } from './settings'
 import type {
@@ -134,12 +134,13 @@ export const ClaudeSessionListSchema = z.array(ClaudeSessionSchema)
 export const AgentStatusSchema = z.object({
   claude: z.boolean(),
   codex: z.boolean(),
+  antigravity: z.boolean(),
   gemini: z.boolean()
 })
 export type AgentStatus = z.infer<typeof AgentStatusSchema>
 
 export const LaunchRequestSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('claude') }),
+  z.object({ kind: z.literal('agent'), agentId: z.enum(QUICK_AGENT_IDS) }),
   z.object({ kind: z.literal('resume'), session: ClaudeSessionSchema }),
   z.object({ kind: z.literal('session-missing') })
 ])

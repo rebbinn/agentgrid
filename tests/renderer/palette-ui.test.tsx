@@ -182,7 +182,7 @@ describe('what the palette offers', () => {
   })
 
   it('says when Codex or Gemini are not installed, but still lets you try', async () => {
-    api.agents.status.mockResolvedValue({ claude: true, codex: false, gemini: false })
+    api.agents.status.mockResolvedValue({ claude: true, codex: false, antigravity: false, gemini: false })
     render(<App />)
     await openPalette()
     await waitFor(() => expect(options()).toContain('Codex başlat (tapılmadı)'))

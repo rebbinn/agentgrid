@@ -18,6 +18,8 @@ describe('matchShortcut', () => {
     ['palette', 'KeyK', false],
     ['newTerminal', 'KeyT', true],
     ['newClaude', 'KeyL', true],
+    ['newCodex', 'KeyX', true],
+    ['newAntigravity', 'KeyA', true],
     ['closePane', 'KeyW', true],
     ['toggleFocus', 'KeyM', true],
     ['toggleSidebar', 'KeyB', true],

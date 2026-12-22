@@ -31,7 +31,7 @@ export class LaunchRouter {
   }
 
   private async resolve(intent: LaunchIntent): Promise<LaunchRequest> {
-    if (intent.kind === 'claude') return { kind: 'claude' }
+    if (intent.kind === 'agent') return intent
     try {
       const session = (await this.deps.listSessions()).find((item) => item.id === intent.sessionId)
       return session ? { kind: 'resume', session } : { kind: 'session-missing' }

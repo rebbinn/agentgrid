@@ -260,7 +260,7 @@ describe('send a command to an existing terminal', () => {
 
 describe('the presets list in the sidebar', () => {
   it('shows the ready-made agents and says which one is not installed', async () => {
-    api.agents.status.mockResolvedValue({ claude: true, codex: false, gemini: true })
+    api.agents.status.mockResolvedValue({ claude: true, codex: false, antigravity: false, gemini: true })
     render(<App />)
     const section = screen.getByRole('region', { name: 'Şablonlar' })
     await waitFor(() => expect(within(section).getByText(/codex · tapılmadı/)).toBeTruthy())
@@ -534,7 +534,7 @@ describe('start with choices', () => {
   })
 
   it('warns before starting an agent that is not on the PATH', async () => {
-    api.agents.status.mockResolvedValue({ claude: true, codex: false, gemini: true })
+    api.agents.status.mockResolvedValue({ claude: true, codex: false, antigravity: false, gemini: true })
     const dialog = await openLaunch()
     await waitFor(() => expect(within(dialog).getByRole('option', { name: 'Codex (tapılmadı)' })).toBeTruthy())
     fireEvent.change(within(dialog).getByLabelText('Proqram'), { target: { value: 'agent:codex' } })

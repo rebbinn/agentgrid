@@ -1,3 +1,4 @@
+import type { QuickAgentId } from '@shared/agents'
 import { launchTerminal, requestClosePane } from '../state/launch-actions'
 import { useTerminalStore } from '../state/terminal-store'
 import { useUiStore } from '../state/ui-store'
@@ -12,8 +13,8 @@ export function newTerminal(): void {
   void launchTerminal()
 }
 
-export function newClaude(): void {
-  void launchTerminal({ agentId: 'claude' })
+export function newAgent(agentId: QuickAgentId): void {
+  void launchTerminal({ agentId })
 }
 
 export function closeActivePane(): void {
@@ -84,7 +85,13 @@ export function runShortcut(id: ShortcutId): void {
       newTerminal()
       break
     case 'newClaude':
-      newClaude()
+      newAgent('claude')
+      break
+    case 'newCodex':
+      newAgent('codex')
+      break
+    case 'newAntigravity':
+      newAgent('antigravity')
       break
     case 'closePane':
       closeActivePane()
